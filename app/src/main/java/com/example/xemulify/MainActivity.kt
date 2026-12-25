@@ -295,6 +295,17 @@ class MainActivity : FragmentActivity() {
         setupNav(navShortcuts, Section.SHORTCUTS)
         setupNav(navSettings, Section.SETTINGS)
 
+        // Estado inicial: Biblioteca activa, Tienda, Accesos Directos y Ajustes fantasma.
+        secStore.alpha = GHOST
+        secGames.alpha = 1f
+        secShortcuts.alpha = GHOST
+        secSettings.alpha = GHOST
+        navStore.isActivated = false
+        navGames.isActivated = true
+        styleNav(navStore, false, false)
+        styleNav(navGames, true, false)
+        styleNav(navShortcuts, false, false)
+        styleNav(navSettings, false, false)
         // Estado inicial: Biblioteca activa a pantalla completa
         setActiveSection(Section.GAMES, force = true)
     }
@@ -575,6 +586,7 @@ class MainActivity : FragmentActivity() {
     override fun onBackPressed() {
         if (activeSection != Section.GAMES) {
             setActiveSection(Section.GAMES)
+            gridGames.post { gridGames.getChildAt(0)?.requestFocus() }
             navGames.requestFocus()
         } else {
             super.onBackPressed()
@@ -615,11 +627,18 @@ class MainActivity : FragmentActivity() {
         details.show()
     }
 
+    // ---- Secciones / efecto fantasma ----------------------------------------
     // ---- Secciones con cambio instantáneo por foco en el sidebar ------------
 
+    private fun setActiveSection(s: Section) {
+        if (activeSection == s) return
     private fun setActiveSection(s: Section, force: Boolean = false) {
         if (!force && activeSection == s) return
         activeSection = s
+        secStore.animate().alpha(if (s == Section.STORE) 1f else GHOST).setDuration(180).start()
+        secGames.animate().alpha(if (s == Section.GAMES) 1f else GHOST).setDuration(180).start()
+        secShortcuts.animate().alpha(if (s == Section.SHORTCUTS) 1f else GHOST).setDuration(180).start()
+        secSettings.animate().alpha(if (s == Section.SETTINGS) 1f else GHOST).setDuration(180).start()
 
         secStore.visibility = if (s == Section.STORE) View.VISIBLE else View.GONE
         secGames.visibility = if (s == Section.GAMES) View.VISIBLE else View.GONE
@@ -652,6 +671,14 @@ class MainActivity : FragmentActivity() {
             Section.SETTINGS -> R.id.grid_settings
         }
 
+        // Scroll suave que engancha la sección activa arriba
+        val targetY = when (s) {
+            Section.STORE -> 0
+            Section.GAMES -> secGames.top
+            Section.SHORTCUTS -> secShortcuts.top
+            Section.SETTINGS -> secSettings.top
+        }
+        scroll.post { scroll.smoothScrollTo(0, targetY) }
         scroll.post { scroll.scrollTo(0, 0) }
     }
 

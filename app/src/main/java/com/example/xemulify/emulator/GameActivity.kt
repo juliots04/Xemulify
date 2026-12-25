@@ -7,6 +7,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.KeyEvent
 import android.view.View
 import android.view.WindowManager
@@ -137,6 +138,7 @@ class GameActivity : FragmentActivity() {
                 .filterIsInstance<GLRetroView.GLRetroEvents.FrameRendered>()
                 .first()
             coreReady = true
+            configureAnalogControllers()
             applyCheats()
         }
 
@@ -146,6 +148,23 @@ class GameActivity : FragmentActivity() {
 
         if (!CoreManager.hasBios(this)) {
             Toast.makeText(this, R.string.warn_no_bios, Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun configureAnalogControllers() {
+        // El core solo consulta los ejes analógicos cuando el puerto usa DualShock.
+        // Configurar ambos puertos después de cargar el core y desde su hilo GL.
+        retroView.queueEvent {
+            runCatching {
+                val controllers = retroView.getControllers()
+                for (port in 0 until minOf(2, controllers.size)) {
+                    val dualShock = controllers[port].firstOrNull {
+                        it.description?.contains("dualshock", ignoreCase = true) == true
+                    } ?: continue
+                    retroView.setControllerType(port, dualShock.id)
+                    Log.i("GameActivity", "P${port + 1}: DualShock activado (${dualShock.id})")
+                }
+            }.onFailure { Log.e("GameActivity", "No se pudo activar DualShock", it) }
         }
     }
 

@@ -18,6 +18,19 @@ object GameRepository {
             ?: emptyList()
     }
 
+    /** Borra la copia local del juego y su portada; conserva las partidas guardadas. */
+    fun deleteGame(context: Context, game: Game): Boolean =
+        deleteGame(CoreManager.gamesDir(context), game)
+
+    internal fun deleteGame(gamesDirectory: File, game: Game): Boolean {
+        val root = gamesDirectory.canonicalFile
+        val gameDirectory = game.file.parentFile?.canonicalFile ?: return false
+        require(gameDirectory.parentFile == root) {
+            "El juego debe estar en una carpeta de la biblioteca."
+        }
+        return !gameDirectory.exists() || gameDirectory.deleteRecursively()
+    }
+
     /** Elige el fichero a cargar dentro de la carpeta de un juego, por prioridad de formato. */
     private fun pickLoadFile(dir: File): File? {
         val files = dir.listFiles()?.filter { it.isFile } ?: return null

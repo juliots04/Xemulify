@@ -3,7 +3,6 @@
     <item android:state_focused="true">
         <shape android:shape="rectangle">
             <solid android:color="#373B52" />
-            <stroke android:width="2dp" android:color="#FFFFFF" />
             <corners android:radius="20dp" />
         </shape>
     </item>

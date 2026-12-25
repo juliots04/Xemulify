@@ -8,6 +8,19 @@ object StoreRepository {
 
     fun getCatalog(): List<StoreGame> = listOf(
         StoreGame(
+            id = "ctr",
+            title = "Crash Team Racing (CTR)",
+            genre = "Carreras / Karts",
+            year = "1999",
+            developer = "Naughty Dog",
+            sizeText = "303 MB",
+            sizeBytes = 317894385L,
+            coverUrl = "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/CTR%20-%20Crash%20Team%20Racing%20(USA).png",
+            description = "¡Crash y sus amigos compiten en carreras de karts alocadas con derrapes turbo, bombas, misiles y pistas increíbles para salvar la Tierra del extraterrestre Nitros Oxide!",
+            downloadUrl = "https://archive.org/download/psx_ctr/playstationdisc.chd",
+            targetFileName = "Crash Team Racing (USA).chd"
+        ),
+        StoreGame(
             id = "tekken3",
             title = "Tekken 3",
             genre = "Lucha 3D",
@@ -32,19 +45,6 @@ object StoreRepository {
             description = "El debut del marsupial más famoso de PlayStation. Corre, salta y gira a través de tres islas llenas de trampas y cajas de TNT para derrotar al Dr. Neo Cortex.",
             downloadUrl = "https://archive.org/download/psx-chd-roms-c/Crash%20Bandicoot%20%28USA%29.chd",
             targetFileName = "Crash Bandicoot (USA).chd"
-        ),
-        StoreGame(
-            id = "ctr",
-            title = "Crash Team Racing (CTR)",
-            genre = "Carreras / Karts",
-            year = "1999",
-            developer = "Naughty Dog",
-            sizeText = "392 MB",
-            sizeBytes = 411041792L,
-            coverUrl = "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation/master/Named_Boxarts/Crash%20Team%20Racing%20(USA).png",
-            description = "¡Crash y sus amigos compiten en carreras de karts alocadas con derrapes turbo, bombas, misiles y pistas increíbles para salvar la Tierra del extraterrestre Nitros Oxide!",
-            downloadUrl = "https://archive.org/download/psx_ctr/playstationdisc.chd",
-            targetFileName = "Crash Team Racing (USA).chd"
         ),
         StoreGame(
             id = "sotn",

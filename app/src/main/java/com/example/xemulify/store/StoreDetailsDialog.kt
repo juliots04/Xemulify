@@ -145,6 +145,7 @@ class StoreDetailsDialog(
             layoutProgress.visibility = View.GONE
             btnCancel.visibility = View.GONE
             btnAction.text = "▶ Jugar ahora"
+            btnAction.setBackgroundColor(Color.parseColor("#2E7D32"))
             btnAction.setBackgroundResource(R.drawable.bg_button_rounded_play)
             btnAction.setOnClickListener {
                 dialog.dismiss()
@@ -161,6 +162,7 @@ class StoreDetailsDialog(
             txtProgressBytes.text = "$mbDone MB / $mbTotal MB"
 
             btnAction.text = "Descargando... ${state.progressPercent}%"
+            btnAction.setBackgroundColor(Color.parseColor("#4A3B8C"))
             btnAction.setBackgroundResource(R.drawable.bg_button_rounded_downloading)
             btnAction.setOnClickListener(null)
         } else {
@@ -187,6 +189,7 @@ class StoreDetailsDialog(
             window.decorView.setPadding(0, 0, 0, 0)
             window.decorView.setBackgroundColor(0xFF13141C.toInt())
         }
+        btnAction.requestFocus()
         btnAction.post { btnAction.requestFocus() }
     }
 }

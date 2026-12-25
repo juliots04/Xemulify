@@ -56,7 +56,7 @@ class StoreAdapter(
 
         Glide.with(context)
             .load(game.coverUrl)
-            .fitCenter()
+            .centerCrop()
             .placeholder(R.drawable.bg_home_card)
             .error(R.drawable.ic_game_disc)
             .into(holder.imgCover)

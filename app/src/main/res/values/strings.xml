@@ -9,6 +9,11 @@
     <string name="row_settings">Configuración</string>
     <string name="btn_add_player">Vincular nuevo mando +</string>
     <string name="card_playstation">PlayStation 1</string>
+    <string name="game_remove_title">Eliminar juego</string>
+    <string name="game_remove_msg">¿Eliminar %1$s de la biblioteca? Se borrarán el juego y su portada de la app. Las partidas guardadas se conservarán.</string>
+    <string name="game_remove">Eliminar</string>
+    <string name="game_removed">Juego eliminado de la biblioteca.</string>
+    <string name="game_remove_error">No se pudo eliminar el juego. Inténtalo de nuevo.</string>
     <string name="section_store_label">Tienda de Juegos</string>
     <string name="section_games_label">Tu biblioteca</string>
     <string name="section_shortcuts_label">Accesos Directos</string>

@@ -79,6 +79,8 @@ class PsxInputTranslator(
         for (port in 0 until dpad.size) {
             dpad[port].reset()
             emitDpad(port)
+            retroView.sendMotionEvent(GLRetroView.MOTION_SOURCE_ANALOG_LEFT, 0f, 0f, port)
+            retroView.sendMotionEvent(GLRetroView.MOTION_SOURCE_ANALOG_RIGHT, 0f, 0f, port)
             for (button in PsxButton.values()) {
                 if (!button.isDpad) retroView.sendKeyEvent(KeyEvent.ACTION_UP, button.virtualKeyCode, port)
             }

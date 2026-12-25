@@ -33,15 +33,22 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="✕ Cerrar"
+            android:textColor="#A0A5BD"
             android:textColor="#FFFFFF"
             android:textSize="13sp"
             android:fontFamily="sans-serif-medium"
+            android:background="@drawable/bg_subtle_pill"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
             android:background="@drawable/bg_button_rounded_close"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
             android:paddingTop="7dp"
             android:paddingBottom="7dp"
             android:clickable="true"
+            android:focusable="true" />
             android:focusable="true"
             android:nextFocusDown="@+id/btn_dialog_action" />
     </LinearLayout>
@@ -62,12 +69,14 @@
             <FrameLayout
                 android:layout_width="220dp"
                 android:layout_height="270dp"
+                android:background="#1C1D27">
                 android:background="#0A0B10">
 
                 <ImageView
                     android:id="@+id/img_dialog_cover"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
                     android:layout_gravity="center"
                     android:scaleType="fitCenter"
                     android:adjustViewBounds="true"
@@ -265,6 +274,7 @@
                     android:paddingStart="24dp"
                     android:paddingEnd="24dp"
                     android:clickable="true"
+                    android:focusable="true" />
                     android:focusable="true"
                     android:nextFocusRight="@+id/btn_dialog_cancel"
                     android:nextFocusUp="@+id/btn_dialog_close" />
